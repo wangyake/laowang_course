@@ -1,0 +1,100 @@
+<view class="page-wrap">
+  <!-- 顶部Banner -->
+  <view class="banner"></view>
+
+  <!-- 1对1课程区域 -->
+  <view class="section-header">
+    <text class="section-title">1对1课程安排</text>
+  </view>
+
+  <!-- 课程列表 -->
+  <view wx:if="{{classList.length > 0}}">
+    <view
+      wx:for="{{classList}}"
+      wx:key="index"
+      class="course-card"
+      data-index="{{index}}"
+      bindtap="onCardTap"
+    >
+      <view class="card-row">
+        <text class="card-subject">{{item.subject}}</text>
+        <text wx:if="{{item.isAdjusted}}" class="tag-light adjust-tag">预约调整</text>
+      </view>
+      <view class="card-info">
+        <text class="card-label">学生：</text>
+        <text class="card-value">{{item.studentName}}</text>
+        <text class="card-label card-label-gap">老师：</text>
+        <text class="card-value">{{item.teacherName}}</text>
+      </view>
+      <view class="card-info">
+        <text class="card-label">时间：</text>
+        <text class="card-value">{{item.timeStr}}</text>
+      </view>
+      <view class="card-info">
+        <text class="card-label">课时：</text>
+        <text class="card-value {{item.remainHour <= 5 ? 'text-danger' : ''}}">剩余{{item.remainHour}}节</text>
+        <text class="card-label card-label-gap">电话：</text>
+        <text class="card-value phone-value" data-phone="{{item.studentPhone}}" bindtap="onCopyPhone">{{item.studentPhone}}</text>
+      </view>
+    </view>
+
+    <!-- 更多按钮 -->
+    <view class="more-btn-wrap">
+      <view class="btn-outline" bindtap="goAllSchedule">查看更多课程</view>
+    </view>
+  </view>
+
+  <view wx:else class="empty-state">
+    <view class="empty-icon">📋</view>
+    <text>暂无待上课的1对1课程</text>
+  </view>
+
+  <!-- 小班安排按钮 -->
+  <view class="bottom-btn-wrap">
+    <view class="btn-primary" bindtap="goSmallClass">小班安排</view>
+  </view>
+</view>
+
+<!-- 底部操作弹窗 -->
+<view wx:if="{{showActionSheet}}" class="action-sheet-overlay" bindtap="closeActionSheet">
+  <view class="action-sheet" catchtap="stopPropagation">
+    <view class="action-sheet-title">{{selectedCard.studentName}} - {{selectedCard.subject}}</view>
+    <view class="action-sheet-info">
+      <text>时间：{{selectedCard.timeStr}}</text>
+    </view>
+
+    <view class="action-btn btn-primary" bindtap="onAdjustTime">① 修改本次上课时间</view>
+    <view class="action-btn btn-primary" bindtap="onDeductClass">② 上完课扣除课时</view>
+    <view class="action-btn btn-danger" bindtap="onLeaveRequest">③ 本次请假</view>
+    <view class="action-btn btn-cancel" bindtap="closeActionSheet">取消</view>
+  </view>
+</view>
+
+<!-- 调时间弹窗 -->
+<view wx:if="{{showTimePicker}}" class="confirm-overlay" catchtouchmove="stopPropagation">
+  <view class="time-picker-box" catchtap="stopPropagation">
+    <view class="time-picker-title">修改上课时间</view>
+    <view class="time-picker-desc">当前时间：{{selectedCard.timeStr}}</view>
+    <picker mode="date" value="{{newDate}}" bindchange="onDateChange" class="picker-large">
+      <view class="picker-display">选择日期：{{newDate || '请选择'}}</view>
+    </picker>
+    <picker mode="time" value="{{newTime}}" bindchange="onTimeChange" class="picker-large">
+      <view class="picker-display">选择时间：{{newTime || '请选择'}}</view>
+    </picker>
+    <view class="time-picker-btns">
+      <view class="time-picker-btn time-picker-cancel" bindtap="cancelTimePicker">取消</view>
+      <view class="time-picker-btn time-picker-confirm" bindtap="confirmTimeChange">确认修改</view>
+    </view>
+  </view>
+</view>
+
+<!-- 二次确认弹窗 -->
+<confirm-modal
+  show="{{showConfirm}}"
+  title="{{confirmTitle}}"
+  desc="{{confirmDesc}}"
+  type="{{confirmType}}"
+  confirm-text="{{confirmBtnText}}"
+  bind:confirm="onConfirmAction"
+  bind:cancel="onCancelConfirm"
+/>

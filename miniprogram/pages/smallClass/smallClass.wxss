@@ -1,0 +1,2 @@
+.page-wrap { padding: 40rpx; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+.empty-state { text-align: center; color: #999; font-size: 34rpx; }

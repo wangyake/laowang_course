@@ -1,0 +1,4 @@
+{
+  "usingComponents": { "confirm-modal": "/components/confirmModal/confirmModal" },
+  "navigationBarTitleText": "课程/老师设置"
+}

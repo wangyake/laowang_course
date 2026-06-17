@@ -1,0 +1,53 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/student/student",
+    "pages/studentDetail/studentDetail",
+    "pages/teacher/teacher",
+    "pages/records/records",
+    "pages/schedule/schedule",
+    "pages/smallClass/smallClass"
+  ],
+  "window": {
+    "navigationBarTitleText": "补课机构管理",
+    "navigationBarBackgroundColor": "#1a73e8",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f5f5",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#1a73e8",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/home.png",
+        "selectedIconPath": "images/home-active.png"
+      },
+      {
+        "pagePath": "pages/student/student",
+        "text": "学生管理",
+        "iconPath": "images/student.png",
+        "selectedIconPath": "images/student-active.png"
+      },
+      {
+        "pagePath": "pages/teacher/teacher",
+        "text": "课程/老师设置",
+        "iconPath": "images/teacher.png",
+        "selectedIconPath": "images/teacher-active.png"
+      },
+      {
+        "pagePath": "pages/records/records",
+        "text": "上课记录&财务",
+        "iconPath": "images/records.png",
+        "selectedIconPath": "images/records-active.png"
+      }
+    ]
+  },
+  "cloud": true,
+  "usingComponents": {},
+  "sitemapLocation": "sitemap.json"
+}

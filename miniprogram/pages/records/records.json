@@ -1,0 +1,4 @@
+{
+  "usingComponents": { "confirm-modal": "/components/confirmModal/confirmModal" },
+  "navigationBarTitleText": "上课记录&财务统计"
+}

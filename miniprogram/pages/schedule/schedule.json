@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "confirm-modal": "/components/confirmModal/confirmModal"
+  },
+  "navigationBarTitleText": "全部1对1课表"
+}

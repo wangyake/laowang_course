@@ -1,0 +1,45 @@
+.page-wrap { padding: 20rpx 0 120rpx; }
+
+/* 学生信息卡片 */
+.info-card { background: #fff; border-radius: 20rpx; padding: 30rpx; margin: 0 30rpx 20rpx; box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.06); }
+.info-row { display: flex; align-items: center; margin-bottom: 16rpx; font-size: 34rpx; }
+.info-label { color: #999; width: 120rpx; flex-shrink: 0; }
+.info-value { color: #333; }
+.phone-value { color: #1a73e8; text-decoration: underline; }
+
+/* 科目切换标签 */
+.subject-tabs { display: flex; margin: 0 30rpx 20rpx; background: #fff; border-radius: 16rpx; overflow: hidden; }
+.subject-tab { flex: 1; text-align: center; padding: 24rpx 0; font-size: 32rpx; color: #666; border-bottom: 4rpx solid transparent; }
+.subject-tab.active { color: #1a73e8; border-bottom-color: #1a73e8; font-weight: bold; }
+
+/* 科目详情卡片 */
+.section-card { background: #fff; border-radius: 20rpx; padding: 30rpx; margin: 0 30rpx 20rpx; box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.06); }
+.section-title { font-size: 36rpx; font-weight: bold; margin-bottom: 20rpx; }
+.stat-row { display: flex; justify-content: space-between; margin-bottom: 16rpx; font-size: 34rpx; }
+.stat-label { color: #999; }
+.stat-value { color: #333; }
+.stat-value.danger { color: #e74c3c; font-weight: bold; }
+
+/* 操作按钮组 */
+.action-group { padding: 0 30rpx; }
+.action-btn { margin-bottom: 20rpx; }
+.action-btn-sm { height: 90rpx; line-height: 90rpx; }
+
+/* 充值流水列表 */
+.record-item { padding: 20rpx 0; border-bottom: 1rpx solid #f0f0f0; font-size: 32rpx; }
+.record-item:last-child { border-bottom: none; }
+.record-row { display: flex; justify-content: space-between; margin-bottom: 8rpx; }
+.record-label { color: #999; }
+.record-value { color: #333; }
+
+/* 新增上课弹窗表单 */
+.form-box { background: #fff; border-radius: 24rpx; width: 660rpx; padding: 40rpx; max-height: 80vh; overflow-y: auto; }
+.form-title { font-size: 38rpx; font-weight: bold; text-align: center; margin-bottom: 30rpx; }
+.form-group { margin-bottom: 24rpx; }
+.form-label { font-size: 32rpx; color: #333; margin-bottom: 8rpx; display: block; }
+.form-actions { display: flex; gap: 20rpx; margin-top: 30rpx; }
+.form-btn { flex: 1; height: 90rpx; line-height: 90rpx; border-radius: 16rpx; font-size: 34rpx; font-weight: bold; text-align: center; }
+.form-btn-cancel { background: #f0f0f0; color: #666; }
+.form-btn-submit { background: #1a73e8; color: #fff; }
+
+.empty-state { text-align: center; padding: 60rpx 0; color: #999; font-size: 32rpx; }

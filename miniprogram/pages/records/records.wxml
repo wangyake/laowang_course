@@ -1,0 +1,91 @@
+<view class="page-wrap">
+  <!-- 筛选栏 -->
+  <view class="filter-bar">
+    <view class="filter-item">
+      <view class="filter-label">科目</view>
+      <picker mode="selector" range="{{subjects}}" value="{{subjects.indexOf(filter.subject)}}" bindchange="onSubjectChange" class="filter-picker">
+        <view>{{filter.subject || '全部'}}</view>
+      </picker>
+    </view>
+    <view class="filter-item">
+      <view class="filter-label">老师</view>
+      <view class="filter-picker" bindtap="openTeacherPicker">
+        <text>{{selectedTeacherIdx > 0 ? teachers[selectedTeacherIdx-1].name : '全部'}}</text>
+      </view>
+    </view>
+    <view class="filter-item">
+      <view class="filter-label">学生</view>
+      <view class="filter-picker" bindtap="openStudentPicker">
+        <text>{{selectedStudentIdx > 0 ? students[selectedStudentIdx-1].name : '全部'}}</text>
+      </view>
+    </view>
+
+    <view class="settle-filters">
+      <view class="settle-btn {{filter.settleStatus === '' ? 'active' : ''}}" data-value="" bindtap="onSettleFilter">全部</view>
+      <view class="settle-btn {{filter.settleStatus === 'false' ? 'active' : ''}}" data-value="false" bindtap="onSettleFilter">未结算</view>
+      <view class="settle-btn {{filter.settleStatus === 'true' ? 'active' : ''}}" data-value="true" bindtap="onSettleFilter">已结清</view>
+    </view>
+  </view>
+
+  <!-- 记录列表 -->
+  <view wx:if="{{records.length > 0}}">
+    <view wx:for="{{records}}" wx:key="_id" class="record-card">
+      <view wx:if="{{batchMode}}" class="record-check" data-id="{{item._id}}" bindtap="onBatchCheck">
+        <checkbox checked="{{batchIds.includes(item._id)}}" />
+      </view>
+      <view class="record-body">
+        <view class="record-row">
+          <text class="record-subject">{{item.subject}}</text>
+          <text>{{item.actualClassTime}}</text>
+        </view>
+        <view class="record-row">
+          <text>学生：{{item.studentLabel}}</text>
+        </view>
+        <view class="record-row record-row-sm">
+          <text>老师：{{item.teacherName}} · ▼{{item.deductHour}}节</text>
+          <view style="display:flex;align-items:center;gap:10rpx;">
+            <text class="settle-badge {{item.settleStatus ? 'done' : 'pending'}}">
+              {{item.settleStatus ? '已结清' : '未结算'}}
+            </text>
+            <text wx:if="{{!batchMode && !item.settleStatus}}" class="settle-action" data-id="{{item._id}}" bindtap="onSingleSettle">结清</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view wx:else class="empty-state"><text>暂无上课记录</text></view>
+
+  <!-- 批量操作 -->
+  <view class="batch-bar" wx:if="{{batchMode}}">
+    <view class="btn btn-cancel" bindtap="toggleBatchMode">取消</view>
+    <view class="btn btn-settle" bindtap="onBatchSettle">批量结清 ({{batchIds.length}})</view>
+  </view>
+</view>
+
+<!-- 老师选择弹窗 -->
+<view wx:if="{{showTeacherPicker}}" class="picker-overlay" bindtap="closeTeacherPicker">
+  <view class="picker-sheet" catchtap="stopPropagation">
+    <view class="picker-title">选择老师</view>
+    <view class="picker-item" bindtap="clearTeacherFilter">全部老师</view>
+    <view wx:for="{{teachers}}" wx:key="_id" class="picker-item" data-index="{{index}}" bindtap="onTeacherSelect">
+      {{item.name}}{{item.remark ? '（'+item.remark+'）' : ''}}
+    </view>
+    <view class="picker-close" bindtap="closeTeacherPicker">关闭</view>
+  </view>
+</view>
+
+<!-- 学生选择弹窗 -->
+<view wx:if="{{showStudentPicker}}" class="picker-overlay" bindtap="closeStudentPicker">
+  <view class="picker-sheet" catchtap="stopPropagation">
+    <view class="picker-title">选择学生</view>
+    <view class="picker-item" bindtap="clearStudentFilter">全部学生</view>
+    <view wx:for="{{students}}" wx:key="_id" class="picker-item" data-index="{{index}}" bindtap="onStudentSelect">
+      {{item.name}}（{{item.school}}）
+    </view>
+    <view class="picker-close" bindtap="closeStudentPicker">关闭</view>
+  </view>
+</view>
+
+<confirm-modal show="{{showConfirm}}" title="{{confirmTitle}}" desc="{{confirmDesc}}"
+  type="{{confirmType}}" confirm-text="{{confirmBtnText}}"
+  bind:confirm="onConfirmAction" bind:cancel="onCancelConfirm"/>

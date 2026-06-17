@@ -1,0 +1,53 @@
+<view class="page-wrap">
+  <view class="page-header">
+    <text class="page-title">老师管理</text>
+    <text class="add-btn" bindtap="showAddForm">+ 新增老师</text>
+  </view>
+
+  <view wx:if="{{teacherList.length > 0}}">
+    <view wx:for="{{teacherList}}" wx:key="_id" class="teacher-card">
+      <view class="teacher-row">
+        <text class="teacher-name">{{item.name}}</text>
+        <text wx:if="{{item.remark}}" class="tag subject-tag">{{item.remark}}</text>
+      </view>
+      <view class="teacher-info">
+        <text class="info-label">电话：</text>
+        <text class="info-value">{{item.phone || '未填写'}}</text>
+      </view>
+      <view class="teacher-actions">
+        <text class="action-link" data-item="{{item}}" bindtap="onEdit">编辑</text>
+        <text class="action-link danger" data-id="{{item._id}}" bindtap="onDelete">删除</text>
+      </view>
+    </view>
+  </view>
+  <view wx:else class="empty-state"><text>暂无老师数据，点击右上角新增</text></view>
+</view>
+
+<!-- 新增/编辑弹窗 -->
+<view wx:if="{{showForm}}" class="form-overlay" bindtap="hideForm">
+  <view class="form-box" catchtap="stopPropagation">
+    <view class="form-title">{{formMode === 'add' ? '新增老师' : '编辑老师'}}</view>
+
+    <view class="form-group">
+      <text class="form-label">姓名 <text class="form-required">*</text></text>
+      <input class="input-large" placeholder="请输入老师姓名" value="{{formData.name}}" bindinput="onFormInput" data-field="name"/>
+    </view>
+    <view class="form-group">
+      <text class="form-label">联系电话</text>
+      <input class="input-large" placeholder="请输入联系电话" type="number" maxlength="11" value="{{formData.phone}}" bindinput="onFormInput" data-field="phone"/>
+    </view>
+    <view class="form-group">
+      <text class="form-label">授课备注</text>
+      <input class="input-large" placeholder="如所授科目" value="{{formData.remark}}" bindinput="onFormInput" data-field="remark"/>
+    </view>
+
+    <view class="form-actions">
+      <view class="form-btn form-btn-cancel" bindtap="hideForm">取消</view>
+      <view class="form-btn form-btn-submit" bindtap="submitForm">保存</view>
+    </view>
+  </view>
+</view>
+
+<confirm-modal show="{{showConfirm}}" title="{{confirmTitle}}" desc="{{confirmDesc}}"
+  type="{{confirmType}}" confirm-text="{{confirmBtnText}}"
+  bind:confirm="onConfirmAction" bind:cancel="onCancelConfirm"/>

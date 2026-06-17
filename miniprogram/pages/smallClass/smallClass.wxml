@@ -1,0 +1,6 @@
+<view class="page-wrap">
+  <view class="empty-state">
+    <view style="font-size:100rpx;margin-bottom:30rpx;">👥</view>
+    <text>小班功能开发中，敬请期待...</text>
+  </view>
+</view>

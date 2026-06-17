@@ -1,0 +1,10 @@
+<view wx:if="{{show}}" class="confirm-overlay" catchtouchmove="stopPropagation" bindtap="onCancel">
+  <view class="confirm-box" catchtap="stopPropagation">
+    <view class="confirm-title">{{title}}</view>
+    <view class="confirm-desc">{{desc}}</view>
+    <view class="confirm-btns">
+      <view class="confirm-btn confirm-btn-cancel" bindtap="onCancel">{{cancelText}}</view>
+      <view class="confirm-btn {{type === 'danger' ? 'confirm-btn-danger' : 'confirm-btn-confirm'}}" bindtap="onConfirm">{{confirmText}}</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,171 @@
+<view class="page-wrap">
+  <!-- 学生信息 -->
+  <view class="info-card">
+    <view class="info-row">
+      <text class="info-label">姓名：</text>
+      <text class="info-value">{{student.name}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">学校：</text>
+      <text class="info-value">{{student.school}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">电话：</text>
+      <text class="info-value phone-value" data-phone="{{student.phone}}" bindtap="onCopyPhone">{{student.phone}}</text>
+    </view>
+    <view wx:if="{{student.age}}" class="info-row">
+      <text class="info-label">年龄：</text>
+      <text class="info-value">{{student.age}}岁</text>
+    </view>
+    <view wx:if="{{student.remark}}" class="info-row">
+      <text class="info-label">备注：</text>
+      <text class="info-value">{{student.remark}}</text>
+    </view>
+  </view>
+
+  <!-- 科目切换 -->
+  <view class="subject-tabs">
+    <view wx:for="{{subjects}}" wx:key="index"
+      class="subject-tab {{currentSubject === item ? 'active' : ''}}"
+      data-subject="{{item}}" bindtap="switchSubject">{{item}}</view>
+  </view>
+
+  <!-- 当前科目详情 -->
+  <view class="section-card">
+    <view class="section-title">{{currentSubject}} - 1对1台账</view>
+    <view class="stat-row">
+      <text class="stat-label">总缴费金额</text>
+      <text class="stat-value">{{courseStats.totalAmount || 0}}元</text>
+    </view>
+    <view class="stat-row">
+      <text class="stat-label">充值次数</text>
+      <text class="stat-value">{{courseStats.rechargeCount || 0}}次</text>
+    </view>
+    <view class="stat-row">
+      <text class="stat-label">剩余课时</text>
+      <text class="stat-value {{courseStats.remainHour <= 5 ? 'danger' : ''}}">{{courseStats.remainHour || 0}}节</text>
+    </view>
+    <view class="stat-row">
+      <text class="stat-label">待结算课时</text>
+      <text class="stat-value">{{courseStats.pendingSettle || 0}}节</text>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-group">
+    <view class="action-btn btn-primary action-btn-sm" bindtap="showRecharge">充值缴费</view>
+    <view class="action-btn btn-outline action-btn-sm" bindtap="showEditTime">修改默认计划时间</view>
+    <view class="action-btn btn-outline action-btn-sm" bindtap="showAddClass">手动新增单次上课时间</view>
+  </view>
+
+  <!-- 充值流水 -->
+  <view class="section-card">
+    <view class="section-title">充值流水</view>
+    <view wx:if="{{rechargeList.length > 0}}">
+      <view wx:for="{{rechargeList}}" wx:key="_id" class="record-item">
+        <view class="record-row">
+          <text class="record-label">{{item.createTimeStr}}</text>
+          <text class="record-value">{{item.amount}}元</text>
+        </view>
+        <view class="record-row">
+          <text class="record-label">老师：{{item.teacherName}}</text>
+          <text class="record-value">+{{item.addHour}}节</text>
+        </view>
+      </view>
+    </view>
+    <view wx:else class="empty-state"><text>暂无充值记录</text></view>
+  </view>
+
+  <!-- 小班占位 -->
+  <view class="section-card">
+    <view class="section-title">小班板块</view>
+    <view class="empty-state"><text>小班功能开发中，敬请期待</text></view>
+  </view>
+</view>
+
+<!-- 充值缴费弹窗 -->
+<view wx:if="{{showRechargeModal}}" class="confirm-overlay" bindtap="hideRecharge">
+  <view class="form-box" catchtap="stopPropagation">
+    <view class="form-title">充值缴费</view>
+    <view class="form-group">
+      <text class="form-label">充值课时数</text>
+      <input class="input-large" placeholder="请输入充值节数" type="number" value="{{rechargeData.addHour}}" bindinput="onRechargeInput" data-field="addHour"/>
+    </view>
+    <view class="form-group">
+      <text class="form-label">缴费金额（元）</text>
+      <input class="input-large" placeholder="请输入缴费金额" type="digit" value="{{rechargeData.amount}}" bindinput="onRechargeInput" data-field="amount"/>
+    </view>
+    <view class="form-group">
+      <text class="form-label">授课老师</text>
+      <picker mode="selector" range="{{teacherOptions}}" range-key="name" value="{{rechargeTeacherIdx}}" bindchange="onRechargeTeacherChange" class="picker-large">
+        <view class="input-large" style="display:flex;align-items:center;">{{rechargeTeacherName || '请选择老师'}}</view>
+      </picker>
+    </view>
+    <view class="form-actions">
+      <view class="form-btn form-btn-cancel" bindtap="hideRecharge">取消</view>
+      <view class="form-btn form-btn-submit" bindtap="submitRecharge">确认充值</view>
+    </view>
+  </view>
+</view>
+
+<!-- 修改默认时间弹窗 -->
+<view wx:if="{{showEditTimeModal}}" class="confirm-overlay" bindtap="hideEditTime">
+  <view class="form-box" catchtap="stopPropagation">
+    <view class="form-title">修改默认计划时间</view>
+    <view class="form-desc" style="font-size:30rpx;color:#999;text-align:center;margin-bottom:30rpx;">
+      <text>修改后仅影响后续新生成的课程，已存在的待上课时间不变</text>
+    </view>
+
+    <view class="form-group" wx:for="{{defaultTimeList}}" wx:key="index">
+      <text class="form-label">每周{{weekDayNames[item.dayOfWeek]}}</text>
+      <view style="display:flex;gap:16rpx;align-items:center;">
+        <picker mode="time" value="{{item.time}}" bindchange="onDefaultTimeChange" data-index="{{index}}" style="flex:1;">
+          <view class="input-large" style="display:flex;align-items:center;">{{item.time || '选择时间'}}</view>
+        </picker>
+        <text class="form-btn-cancel" style="padding:0 20rpx;height:80rpx;line-height:80rpx;border-radius:12rpx;font-size:28rpx;" bindtap="removeDefaultTime" data-index="{{index}}">删除</text>
+      </view>
+    </view>
+
+    <view class="btn-outline action-btn-sm" style="margin:20rpx 0;" bindtap="addDefaultTime">+ 添加时间段</view>
+
+    <view class="form-actions">
+      <view class="form-btn form-btn-cancel" bindtap="hideEditTime">取消</view>
+      <view class="form-btn form-btn-submit" bindtap="saveDefaultTime">保存</view>
+    </view>
+  </view>
+</view>
+
+<!-- 手动新增上课时间 -->
+<view wx:if="{{showAddClassModal}}" class="confirm-overlay" bindtap="hideAddClass">
+  <view class="form-box" catchtap="stopPropagation">
+    <view class="form-title">手动新增单次上课时间</view>
+    <view class="form-group">
+      <text class="form-label">日期</text>
+      <picker mode="date" value="{{newClassDate}}" bindchange="onNewClassDate" class="picker-large">
+        <view class="input-large" style="display:flex;align-items:center;">{{newClassDate || '请选择日期'}}</view>
+      </picker>
+    </view>
+    <view class="form-group">
+      <text class="form-label">时间</text>
+      <picker mode="time" value="{{newClassTime}}" bindchange="onNewClassTime" class="picker-large">
+        <view class="input-large" style="display:flex;align-items:center;">{{newClassTime || '请选择时间'}}</view>
+      </picker>
+    </view>
+    <view class="form-group">
+      <text class="form-label">授课老师</text>
+      <picker mode="selector" range="{{teacherOptions}}" range-key="name" value="{{selectedTeacherIdx}}" bindchange="onTeacherChange" class="picker-large">
+        <view class="input-large" style="display:flex;align-items:center;">{{selectedTeacherName || '请选择老师'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-actions">
+      <view class="form-btn form-btn-cancel" bindtap="hideAddClass">取消</view>
+      <view class="form-btn form-btn-submit" bindtap="submitAddClass">确认新增</view>
+    </view>
+  </view>
+</view>
+
+<!-- 二次确认弹窗 -->
+<confirm-modal show="{{showConfirm}}" title="{{confirmTitle}}" desc="{{confirmDesc}}"
+  type="{{confirmType}}" confirm-text="{{confirmBtnText}}"
+  bind:confirm="onConfirmAction" bind:cancel="onCancelConfirm"/>

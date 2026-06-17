@@ -1,0 +1,4 @@
+{
+  "usingComponents": { "confirm-modal": "/components/confirmModal/confirmModal" },
+  "navigationBarTitleText": "学生详情"
+}
